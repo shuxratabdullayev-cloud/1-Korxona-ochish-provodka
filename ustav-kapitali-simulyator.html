@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korxona Ochish va Ustav Kapitali — Faxr Madad Konsalt</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  ::-webkit-scrollbar{width:6px}
+  ::-webkit-scrollbar-track{background:#09090b}
+  ::-webkit-scrollbar-thumb{background:#52525b;border-radius:4px}
+  body{font-family:'Space Grotesk','Segoe UI',system-ui,sans-serif;background:#09090b;color:#e4e4e7;min-height:100vh}
+
+  @keyframes slideL{from{transform:translateX(-50px);opacity:0}to{transform:translateX(0);opacity:1}}
+  @keyframes slideR{from{transform:translateX(50px);opacity:0}to{transform:translateX(0);opacity:1}}
+  @keyframes fadeUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(168,85,247,.5)}50%{box-shadow:0 0 0 14px rgba(168,85,247,0)}}
+  @keyframes arrF{0%,100%{transform:translateX(0);opacity:.25}50%{transform:translateX(10px);opacity:1}}
+  @keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+
+  .hdr{background:linear-gradient(135deg,#2e1065 0%,#4c1d95 50%,#2e1065 100%);border-bottom:3px solid #a855f7;padding:18px 24px;position:sticky;top:0;z-index:100}
+  .hdr-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .lg{display:flex;align-items:center;gap:14px}
+  .lg-ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#a855f7,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;box-shadow:0 6px 28px rgba(168,85,247,.45)}
+  .lg-s{color:#e9d5ff;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+  .lg-m{color:#fff;font-size:20px;font-weight:700;letter-spacing:-.5px;margin-top:2px}
+  .hs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .pill{background:rgba(168,85,247,.16);border:1px solid rgba(168,85,247,.4);border-radius:10px;padding:7px 16px;color:#d8b4fe;font-size:13px;font-weight:700}
+  .btn-r{background:linear-gradient(135deg,#dc2626,#ef4444);color:#fff;border:none;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+  .btn-r:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(239,68,68,.4)}
+
+  .pw{max-width:1280px;margin:0 auto;padding:16px 24px 0}
+  .pb{background:#18181b;border-radius:8px;height:10px;overflow:hidden;border:1px solid #27272a}
+  .pf{height:100%;border-radius:8px;background:linear-gradient(90deg,#a855f7,#7c3aed,#c084fc);transition:width .6s cubic-bezier(.4,0,.2,1);width:0%}
+
+  .ctr{max-width:1280px;margin:0 auto;padding:16px 24px 48px}
+
+  .tabs{display:flex;gap:4px;margin-bottom:20px;background:#18181b;border-radius:14px;padding:5px;border:1px solid #27272a}
+  .tb{flex:1;padding:13px 8px;border-radius:10px;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:.25s;color:#a1a1aa;background:transparent;font-family:inherit}
+  .tb:hover{background:rgba(168,85,247,.1);color:#d8b4fe}
+  .tb.on{background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;box-shadow:0 4px 16px rgba(168,85,247,.3)}
+
+  .cp{background:linear-gradient(135deg,#2e1065,#4c1d95);border-radius:18px;padding:22px;margin-bottom:24px;border:2px solid #a855f7;display:none}
+  .cp.vis{display:block;animation:fadeUp .45s ease}
+  .cp-l{color:#e9d5ff;font-size:12px;font-weight:700;margin-bottom:8px;letter-spacing:1.5px;text-transform:uppercase}
+  .cp-t{color:#fff;font-size:17px;font-weight:700;margin-bottom:18px;line-height:1.55}
+  .ev{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .eb{border-radius:14px;padding:14px 22px;text-align:center;min-width:130px;transition:.3s}
+  .eb-d{background:rgba(168,85,247,.13);border:2px solid #a855f7}
+  .eb-k{background:rgba(236,72,153,.13);border:2px solid #ec4899}
+  .eb-a{background:rgba(34,211,238,.13);border:2px solid #22d3ee}
+  .eb.am{animation:glow 1s ease infinite}
+  .eb-lb{font-size:11px;font-weight:700;letter-spacing:1px}
+  .eb-cd{font-size:20px;font-weight:700;color:#fff;margin:4px 0}
+  .eb-nm{font-size:11px;max-width:160px}
+  .ar{display:flex;align-items:center;gap:2px}
+  .ac{color:#c084fc;font-size:22px;font-weight:700}
+  .ac.a1{animation:arrF .8s 0s ease infinite}.ac.a2{animation:arrF .8s .2s ease infinite}.ac.a3{animation:arrF .8s .4s ease infinite}
+  .dl{color:#d8b4fe;font-size:12px;margin-bottom:14px}
+  .bh{background:rgba(251,191,36,.14);border:1px solid #f59e0b;border-radius:8px;padding:7px 16px;color:#fbbf24;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+  .bh:hover{background:rgba(251,191,36,.25)}
+  .hb{margin-top:12px;background:rgba(251,191,36,.08);border-radius:10px;padding:14px;color:#fde68a;font-size:13px;line-height:1.65;border:1px solid rgba(251,191,36,.18);display:none}
+  .hb.vis{display:block;animation:fadeIn .3s ease}
+
+  .trow{display:flex;gap:16px;margin-top:22px;flex-wrap:wrap}
+  .ta{background:#fff;border-radius:16px;box-shadow:0 4px 28px rgba(0,0,0,.12);overflow:hidden;min-width:310px;flex:1;border:2px solid #e4e4e7;animation:pop .4s ease}
+  .th{background:linear-gradient(135deg,#18181b,#27272a);padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+  .tcd{color:#a1a1aa;font-size:13px;font-weight:700}
+  .tn{color:#fafafa;font-size:14px;font-weight:700;margin-top:2px}
+  .tg{font-size:11px;font-weight:700;padding:3px 11px;border-radius:20px;color:#fff}
+  .bg-a{background:#a855f7}.bg-p{background:#ec4899}.bg-t{background:#eab308}
+  .tbd{display:flex;min-height:100px}
+  .tcl{flex:1;padding:12px}.tcl-l{border-right:2px dashed #e4e4e7}
+  .tch{font-size:12px;font-weight:700;text-align:center;margin-bottom:8px;text-transform:uppercase;letter-spacing:1.2px}
+  .tch.dt{color:#a855f7}.tch.kt{color:#ec4899}
+  .te{font-size:14px;font-weight:600;color:#18181b;text-align:center;padding:5px 4px;border-radius:6px;margin-bottom:2px}
+  .te.ad{animation:slideL .7s ease;background:linear-gradient(90deg,#f5f3ff,transparent)}
+  .te.ak{animation:slideR .7s ease;background:linear-gradient(270deg,#fdf2f8,transparent)}
+  .tf{border-top:2px solid #e4e4e7;display:flex;background:#fafafa}
+  .tfc{flex:1;text-align:center;padding:9px 0}.tfc:first-child{border-right:2px dashed #e4e4e7}
+  .tfl{font-size:11px;color:#71717a}.tfv{font-size:13px;font-weight:700}
+  .tfv.dv{color:#7c3aed}.tfv.kv{color:#db2777}
+  .sr{text-align:center;padding:7px 10px;border-top:2px double #d4d4d8}
+  .sr-a{background:#faf5ff}.sr-p{background:#fdf2f8}
+  .sl{font-size:11px;color:#71717a;font-weight:600}
+  .sv{font-size:14px;font-weight:700}
+  .sv.sd{color:#6d28d9}.sv.sk{color:#be185d}
+
+  .si{width:100%;padding:13px 18px;border-radius:12px;border:2px solid #27272a;background:#18181b;color:#fff;font-size:14px;outline:none;margin-bottom:16px;font-family:inherit;transition:border .2s}
+  .si:focus{border-color:#a855f7}.si::placeholder{color:#52525b}
+  .ol{display:flex;flex-direction:column;gap:8px}
+  .oc{background:#18181b;border:2px solid #27272a;border-radius:14px;padding:14px 18px;cursor:pointer;transition:.25s}
+  .oc:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(168,85,247,.16);border-color:#a855f7}
+  .oc.dn{background:linear-gradient(135deg,#1a2e05,#365314);border-color:#65a30d;opacity:.72;cursor:default}
+  .oc.dn:hover{transform:none;box-shadow:none}
+  .ot{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .ob{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .on{font-size:11px;font-weight:700;padding:2px 11px;border-radius:20px;color:#fff}
+  .on.pn{background:#a855f7}.on.cm{background:#65a30d}
+  .os{color:#71717a;font-size:12px}.ox{color:#e4e4e7;font-size:14px;font-weight:600;line-height:1.45}
+  .oa{color:#22d3ee;font-size:14px;font-weight:700;white-space:nowrap}
+
+  .jw{background:#18181b;border-radius:16px;overflow:hidden;border:2px solid #27272a}
+  .jh{display:grid;grid-template-columns:50px 1fr 100px 100px 130px;background:#09090b;padding:12px 16px;gap:8px;color:#71717a;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+  .jr{display:grid;grid-template-columns:50px 1fr 100px 100px 130px;padding:11px 16px;gap:8px;border-bottom:1px solid #27272a;font-size:13px;animation:fadeIn .3s ease}
+  .jr:last-child{border-bottom:none}
+  .jn{font-weight:700;color:#a855f7}.jt{line-height:1.4;color:#e4e4e7}
+  .jd{text-align:center;font-weight:700;color:#a855f7}.jk{text-align:center;font-weight:700;color:#ec4899}
+  .ja{text-align:right;font-weight:700;color:#22d3ee}
+  .em{color:#52525b;text-align:center;padding:50px 20px;font-size:15px}
+  .tgr{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+
+  .inf{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .ic{border-radius:16px;padding:22px;border:1px solid transparent}
+  .ic1{background:linear-gradient(135deg,#2e1065,#4c1d95);border-color:#7c3aed}
+  .ic2{background:linear-gradient(135deg,#831843,#9d174d);border-color:#ec4899}
+  .ic3{background:linear-gradient(135deg,#0c4a6e,#075985);border-color:#0ea5e9}
+  .ic4{background:linear-gradient(135deg,#1a2e05,#365314);border-color:#65a30d}
+  .ii{font-size:28px;margin-bottom:10px}
+  .it{font-size:14px;font-weight:700;margin-bottom:5px}
+  .ix{font-size:12px;line-height:1.65;opacity:.85}
+  .ic1 .it{color:#d8b4fe}.ic1 .ix{color:#e9d5ff}
+  .ic2 .it{color:#f9a8d4}.ic2 .ix{color:#fbcfe8}
+  .ic3 .it{color:#7dd3fc}.ic3 .ix{color:#bae6fd}
+  .ic4 .it{color:#bef264}.ic4 .ix{color:#d9f99d}
+
+  .ft{text-align:center;margin-top:44px;padding:24px;border-top:1px solid #27272a}
+  .fb{color:#a855f7;font-size:15px;font-weight:700;letter-spacing:1.5px}
+  .fs{color:#52525b;font-size:12px;margin-top:5px}
+  .tc2{display:none}.tc2.act{display:block;animation:fadeIn .3s ease}
+
+  @media(max-width:768px){
+    .hdr-in{flex-direction:column;align-items:flex-start}
+    .jh,.jr{grid-template-columns:40px 1fr 70px 70px 90px;font-size:11px;padding:8px 10px}
+    .trow{flex-direction:column}.ta{min-width:100%}.ev{flex-direction:column;gap:10px}
+    .ar{transform:rotate(90deg)}.lg-m{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="hdr"><div class="hdr-in">
+  <div class="lg"><div class="lg-ic">FM</div><div><div class="lg-s">Faxr Madad Konsalt — Buxgalteriya Maktabi</div><div class="lg-m">🏢 Korxona Ochish va Ustav Kapitali</div></div></div>
+  <div class="hs"><div class="pill" id="st">✅ Bajarilgan: 0 / 20</div><button class="btn-r" onclick="reset()">🔄 Qayta boshlash</button></div>
+</div></div>
+
+<div class="pw"><div class="pb"><div class="pf" id="pf"></div></div></div>
+
+<div class="ctr">
+  <div class="tabs">
+    <button class="tb on" id="t1" onclick="sw('ops')">📋 Operatsiyalar (<span id="c1">20</span>)</button>
+    <button class="tb" id="t2" onclick="sw('ta')">📊 T-Schyotlar (<span id="c2">0</span>)</button>
+    <button class="tb" id="t3" onclick="sw('jr')">📒 Jurnal (<span id="c3">0</span>)</button>
+  </div>
+
+  <div class="cp" id="cp">
+    <div class="cp-l" id="cl"></div>
+    <div class="cp-t" id="ct"></div>
+    <div class="ev" id="ce"></div>
+    <div class="dl" id="cd"></div>
+    <button class="bh" onclick="th()">💡 Maslahat ko'rish</button>
+    <div class="hb" id="ch"></div>
+    <div class="trow" id="cta"></div>
+  </div>
+
+  <div class="tc2 act" id="p-ops">
+    <input type="text" class="si" id="sq" placeholder="🔍 Operatsiya qidirish (matn yoki schyot raqami)..." oninput="fo()">
+    <div class="ol" id="olist"></div>
+  </div>
+  <div class="tc2" id="p-ta"><div class="tgr" id="tg"></div></div>
+  <div class="tc2" id="p-jr"><div class="jw">
+    <div class="jh"><div>№</div><div>Operatsiya</div><div style="text-align:center">Debet</div><div style="text-align:center">Kredit</div><div style="text-align:right">Summa</div></div>
+    <div id="jb"><div class="em">Jurnal bo'sh — operatsiya tanlang</div></div>
+  </div></div>
+
+  <div class="inf">
+    <div class="ic ic1"><div class="ii">🏛️</div><div class="it">Ustav kapitali (8300)</div><div class="ix">8310 — oddiy aksiyalar, 8320 — imtiyozli aksiyalar, 8330 — pay va ulushlar (MChJ, QMJ, XK). Bu passiv schyot: Kredit — kapital ortishi, Debet — kapital kamayishi.</div></div>
+    <div class="ic ic2"><div class="ii">📈</div><div class="it">Qo'shilgan kapital (8400)</div><div class="ix">8410 — emissiya daromadi (aksiya nominali ustidan ortiq to'langan summa), 8420 — ustav kapitalini shakllantirish paytidagi kurs farqi.</div></div>
+    <div class="ic ic3"><div class="ii">🛡️</div><div class="it">Reserv kapitali (8500)</div><div class="ix">8510 — qayta baholash tuzatishlari, 8520 — reserv kapitali, 8530 — tekin olingan mulk. Reserv — korxonani himoya qilish uchun foyda hisobidan yaratiladi.</div></div>
+    <div class="ic ic4"><div class="ii">👤</div><div class="it">Ta'sischilar qarzi (4610)</div><div class="ix">Ta'sischilarning ustav kapitaliga ulushi bo'yicha qarzi — aktiv schyot. Dt 4610 — qarz yuzaga keladi, Kt 4610 — qarz qoplanadi (pul, AV, material va boshqalar bilan).</div></div>
+  </div>
+
+  <div class="ft"><div class="fb">FAXR MADAD KONSALT</div><div class="fs">Buxgalteriya Maktabi — Ustav kapitali bo'limi • "3000 ta buxgalteriya o'tkazmasi" asosida</div></div>
+</div>
+
+<script>
+const TOTAL=20;
+const A={
+  "4610":{n:"Ta'sischilarning ustav kapitaliga ulushi bo'yicha qarzi",t:"A"},
+  "8310":{n:"Oddiy aksiyalar",t:"P"},
+  "8320":{n:"Imtiyozli aksiyalar",t:"P"},
+  "8330":{n:"Pay va ulushlar (MChJ, QMJ, XK, DK)",t:"P"},
+  "8410":{n:"Emissiya daromadi",t:"P"},
+  "8420":{n:"Ustav kapitali shakllantirish kurs farqi",t:"P"},
+  "8510":{n:"Qayta baholash tuzatishlari",t:"P"},
+  "8520":{n:"Reserv kapitali (jamg'arma)",t:"P"},
+  "8530":{n:"Tekin olingan mulk",t:"P"},
+  "8710":{n:"Hisobot davri taqsimlanmagan foydasi",t:"P"},
+  "6610":{n:"Ta'sischilarga dividendlar bo'yicha qarz",t:"P"},
+  "6620":{n:"Chiqib ketayotgan ta'sischilarga ulush bo'yicha qarz",t:"P"},
+  "0110":{n:"Yer uchastkasi",t:"A"},
+  "0150":{n:"Mashina va uskunalar",t:"A"},
+  "0400":{n:"Nomoddiy aktivlar",t:"A"},
+  "0610":{n:"Uzoq muddatli qimmatli qog'ozlar",t:"A"},
+  "0710":{n:"O'rnatiladigan asbob-uskunalar",t:"A"},
+  "0810":{n:"Tugallanmagan qurilish",t:"A"},
+  "1010":{n:"Xom ashyo va materiallar",t:"A"},
+  "2810":{n:"Tayyor mahsulotlar",t:"A"},
+  "2910":{n:"Tovarlar",t:"A"},
+  "5010":{n:"Kassa (milliy valyuta)",t:"A"},
+  "5020":{n:"Kassa (chet el valyutasi)",t:"A"},
+  "5110":{n:"Hisob-kitob schyoti",t:"A"},
+  "5210":{n:"Valyuta schyotlari",t:"A"},
+  "5810":{n:"Qisqa muddatli qimmatli qog'ozlar",t:"A"},
+};
+
+const OPS=[
+  // === 1-BOSQICH: KORXONA TA'SIS ETILISHI ===
+  {id:1,text:"MChJ ta'sis etildi — ustav kapitali 4 ta ta'sischi ulushi summida tasdiqlandi (davlat ro'yxatidan o'tkazilgan kun)",dt:"4610",kt:"8330",am:200000000,doc:"Ta'sis shartnomasi, ta'sischilar majlisi bayonnomasi",hint:"Korxona ochildi! Ta'sischilar qarzi yuzaga keladi (Dt 4610 — aktiv), ustav kapitali shakllanadi (Kt 8330 — passiv ortadi). Hali pulni berishmagan — faqat qarz."},
+  {id:2,text:"1-ta'sischi o'z ulushini hisob-kitob schyotiga pul o'tkazish orqali qopladi",dt:"5110",kt:"4610",am:50000000,doc:"Bank ko'chirmasi, ta'sis shartnomasi",hint:"Bank schyotiga pul tushdi (Dt 5110 — aktiv ortdi), ta'sischi qarzi kamaydi (Kt 4610). Ta'sischi o'z ulushini to'ladi."},
+  {id:3,text:"2-ta'sischi o'z ulushini kassaga naqd pul qo'shish orqali qopladi",dt:"5010",kt:"4610",am:50000000,doc:"Kirim kassa orderi, ta'sis shartnomasi",hint:"Kassaga pul tushdi (Dt 5010), ta'sischi qarzi kamaydi (Kt 4610). Naqd pul bilan ulush to'landi."},
+  {id:4,text:"3-ta'sischi o'z ulushini asosiy vositalar (mashina) kiritish orqali qopladi",dt:"0150",kt:"4610",am:50000000,doc:"Ta'sis shartnomasi, AV qabul qilish dalolatnamasi",hint:"Mashina — aktiv kiritildi (Dt 0150), ta'sischi qarzi kamaydi (Kt 4610). Ulushni mol-mulk bilan to'lash mumkin."},
+  {id:5,text:"4-ta'sischi o'z ulushini materiallar kiritish orqali qopladi",dt:"1010",kt:"4610",am:50000000,doc:"Ta'sis shartnomasi, kirim yuqxati",hint:"Materiallar kiritildi (Dt 1010 — aktiv), ta'sischi qarzi kamaydi (Kt 4610). Material shaklida ulush to'landi."},
+
+  // === 2-BOSQICH: AJ UCHUN USTAV KAPITALI ===
+  {id:6,text:"AJ ta'sis etildi — oddiy aksiyalarga obuna summasi bo'yicha ustav kapitali tasdiqlandi",dt:"4610",kt:"8310",am:500000000,doc:"Ta'sis hujjatlari, aksiyadorlar jurnaliga ro'yxat",hint:"AJ ochildi. Oddiy aksiyalar chiqarildi: ta'sischilar qarzi ortdi (Dt 4610), ustav kapitali — 8310 schyotda shakllanadi (Kt)."},
+  {id:7,text:"AJ ta'sis etildi — imtiyozli aksiyalarga obuna summasi bo'yicha ustav kapitali tasdiqlandi",dt:"4610",kt:"8320",am:100000000,doc:"Ta'sis hujjatlari, aksiyadorlar jurnaliga ro'yxat",hint:"Imtiyozli aksiyalar — dividend bo'yicha ustuvorlikka ega. Dt 4610 (qarz), Kt 8320 (imtiyozli aksiya kapitali)."},
+  {id:8,text:"Aksiyadorlar oddiy aksiyalar uchun hisob-kitob schyotiga to'lov qildi",dt:"5110",kt:"4610",am:500000000,doc:"Bank ko'chirmasi",hint:"Bank schyotiga pul tushdi (Dt 5110), aksiyador ta'sischi qarzi qoplandi (Kt 4610)."},
+  {id:9,text:"Aksiyadorlar imtiyozli aksiyalar uchun kassaga naqd pul to'ladi",dt:"5010",kt:"4610",am:100000000,doc:"Kirim kassa orderi",hint:"Kassaga pul tushdi (Dt 5010), imtiyozli aksiyalar bo'yicha ta'sischi qarzi qoplandi (Kt 4610)."},
+
+  // === 3-BOSQICH: QO'SHILGAN KAPITAL ===
+  {id:10,text:"Aksiyalar nominal qiymatidan yuqori bahoda sotildi — emissiya daromadi aniqlandi",dt:"5110",kt:"8410",am:25000000,doc:"Kirim kassa orderi, bank ko'chirmasi",hint:"Nominal qiymatdan ortiq to'langan summa — emissiya daromadi (Kt 8410). Bu qo'shilgan kapital — aksiyani qimmatlashtirib sotishdan foyda."},
+  {id:11,text:"Ustav kapitali shakllantirish paytida valyutada kiritilgan pulda musbat kurs farqi yuzaga keldi",dt:"5210",kt:"8420",am:3000000,doc:"Ta'sis hujjatlari, hisob-kitob ma'lumotnomasi",hint:"Valyuta kursining ko'tarilishi natijasida qo'shimcha summa hosil bo'ldi (Kt 8420 — kurs farqi). Valyuta schyotida aktiv ortdi (Dt 5210)."},
+
+  // === 4-BOSQICH: TA'SISCHILARNING TURLI AKTIV BILAN ULUSH TO'LASHI ===
+  {id:12,text:"Ta'sischi nomoddiy aktiv (dasturiy ta'minot) kiritib ulushini qopladi",dt:"0400",kt:"4610",am:15000000,doc:"Ta'sis shartnomasi, guvohnoma",hint:"Nomoddiy aktiv kiritildi (Dt 0400), ta'sischi qarzi kamaydi (Kt 4610). Dasturiy ta'minot ham ustav kapitaliga ulush sifatida qabul qilinadi."},
+  {id:13,text:"Ta'sischi uzoq muddatli qimmatli qog'ozlar kiritib ulushini qopladi",dt:"0610",kt:"4610",am:20000000,doc:"Ta'sis shartnomasi, guvohnoma",hint:"Qimmatli qog'ozlar kiritildi (Dt 0610 — aktiv), ta'sischi qarzi kamaydi (Kt 4610)."},
+  {id:14,text:"Ta'sischi tugallanmagan qurilish ob'ekti kiritib ulushini qopladi",dt:"0810",kt:"4610",am:30000000,doc:"Ta'sis shartnomasi, guvohnoma",hint:"Qurilish ob'ekti — aktiv kiritildi (Dt 0810), ta'sischi qarzi qoplandi (Kt 4610)."},
+  {id:15,text:"Ta'sischi tayyor mahsulotlar kiritib ulushini qopladi",dt:"2810",kt:"4610",am:10000000,doc:"Ta'sis shartnomasi, guvohnoma",hint:"Tayyor mahsulot — aktiv (Dt 2810), ta'sischi qarzi kamaydi (Kt 4610). Tayyor mahsulot ham ulush bo'lishi mumkin."},
+
+  // === 5-BOSQICH: RESERV KAPITALI VA FOYDANI TAQSIMLASH ===
+  {id:16,text:"Hisobot davri foydasi hisobidan reserv kapitali shakllandi",dt:"8710",kt:"8520",am:15000000,doc:"Ta'sischilar majlisi bayonnomasi",hint:"Foyda reservga yo'naltirildi: taqsimlanmagan foyda kamaydi (Dt 8710), reserv kapitali ortdi (Kt 8520). Reserv — korxonani himoya qiladi."},
+  {id:17,text:"Reserv kapitali mablag'lari ustav kapitalini oshirishga yo'naltirildi",dt:"8520",kt:"8330",am:10000000,doc:"Ta'sischilar majlisi bayonnomasi",hint:"Reservdan ustav kapitaliga: reserv kamaydi (Dt 8520), ustav kapitali ortdi (Kt 8330). Ta'sischilar qarori bilan."},
+  {id:18,text:"Foydaning bir qismi dividendlar sifatida hisoblandi",dt:"8710",kt:"6610",am:30000000,doc:"Ta'sischilar majlisi bayonnomasi",hint:"Foyda taqsimlandi: Dt 8710 (foyda kamaydi), Kt 6610 (ta'sischilarga dividend qarzi yuzaga keldi)."},
+  {id:19,text:"Dividendlar ustav kapitalini oshirishga yo'naltirildi (qayta investitsiya)",dt:"6610",kt:"8330",am:20000000,doc:"Ta'sischilar majlisi bayonnomasi",hint:"Ta'sischilar dividendni olish o'rniga ustav kapitaliga qaytarmoqda: Dt 6610 (dividend qarzi kamaydi), Kt 8330 (ustav kapitali ortdi)."},
+
+  // === 6-BOSQICH: USTAV KAPITALI KAMAYTIRILISHI ===
+  {id:20,text:"Ustav kapitali to'langan kapital miqdorigacha pasaytirildi (ortiqcha ulush bekor qilindi)",dt:"8330",kt:"4610",am:5000000,doc:"Ta'sischilar qarori, hisob-kitob ma'lumotnomasi",hint:"Ustav kapitali kamaydi (Dt 8330 — passiv kamayishi), ta'sischi qarzi ham kamaydi (Kt 4610). To'lanmagan ulush bekor qilindi."},
+];
+
+let ap=[],cur=null,hv=false;
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function ad(){const d={};Object.keys(A).forEach(c=>{d[c]={d:[],k:[]}});ap.forEach(id=>{const o=OPS.find(x=>x.id===id);if(!o)return;if(!d[o.dt])d[o.dt]={d:[],k:[]};if(!d[o.kt])d[o.kt]={d:[],k:[]};d[o.dt].d.push(o.am);d[o.kt].k.push(o.am)});return d}
+function ua(){const s=new Set();ap.forEach(id=>{const o=OPS.find(x=>x.id===id);if(o){s.add(o.dt);s.add(o.kt)}});return Array.from(s).sort()}
+function bc(t){return t==="A"?"bg-a":t==="P"?"bg-p":"bg-t"}
+function bl(t){return t==="A"?"Aktiv":t==="P"?"Passiv":"Tranzit"}
+
+function tH(c,as){
+  const a=A[c]||{n:c,t:"A"},d=ad(),e=d[c]||{d:[],k:[]};
+  const ds=e.d.reduce((s,v)=>s+v,0),ks=e.k.reduce((s,v)=>s+v,0);
+  const sa=ds-ks,dir=sa>=0?"Dt":"Kt",abs=Math.abs(sa);
+  const sc=a.t==="P"?"sr sr-p":"sr sr-a";
+  let dh=e.d.map((v,i)=>`<div class="te${as==="d"&&i===e.d.length-1?" ad":""}">${fmt(v)} so'm</div>`).join("")||'<div style="color:#d4d4d8;text-align:center;font-size:12px">—</div>';
+  let kh=e.k.map((v,i)=>`<div class="te${as==="k"&&i===e.k.length-1?" ak":""}">${fmt(v)} so'm</div>`).join("")||'<div style="color:#d4d4d8;text-align:center;font-size:12px">—</div>';
+  return`<div class="ta"><div class="th"><div><div class="tcd">${c}</div><div class="tn">${a.n}</div></div><span class="tg ${bc(a.t)}">${bl(a.t)}</span></div><div class="tbd"><div class="tcl tcl-l"><div class="tch dt">Debet</div>${dh}</div><div class="tcl"><div class="tch kt">Kredit</div>${kh}</div></div><div class="tf"><div class="tfc"><span class="tfl">Jami Dt: </span><span class="tfv dv">${fmt(ds)}</span></div><div class="tfc"><span class="tfl">Jami Kt: </span><span class="tfv kv">${fmt(ks)}</span></div></div><div class="${sc}"><span class="sl">Saldo: </span><span class="sv ${dir==="Dt"?"sd":"sk"}">${fmt(abs)} so'm (${dir})</span></div></div>`;
+}
+
+function rO(){
+  const q=document.getElementById("sq").value.toLowerCase();
+  const f=OPS.filter(o=>o.text.toLowerCase().includes(q)||o.dt.includes(q)||o.kt.includes(q));
+  document.getElementById("olist").innerHTML=f.map(o=>{
+    const dn=ap.includes(o.id);
+    return`<div class="oc${dn?" dn":""}" onclick="${dn?"":"go("+o.id+")"}"><div class="ot"><div style="flex:1"><div class="ob"><span class="on ${dn?"cm":"pn"}">${dn?"✓":"#"+o.id}</span><span class="os">Dt ${o.dt} → Kt ${o.kt}</span></div><div class="ox">${o.text}</div></div><div class="oa">${fmt(o.am)}</div></div></div>`;
+  }).join("");
+}
+function rC(an){
+  const p=document.getElementById("cp");
+  if(!cur){p.classList.remove("vis");return}p.classList.add("vis");
+  const da=A[cur.dt]||{n:""},ka=A[cur.kt]||{n:""};
+  document.getElementById("cl").textContent="#"+cur.id+" — JORIY OPERATSIYA";
+  document.getElementById("ct").textContent=cur.text;
+  document.getElementById("cd").innerHTML="📄 Hujjat: "+cur.doc;
+  const ac=an?" am":"";
+  document.getElementById("ce").innerHTML=`<div class="eb eb-d${ac}"><div class="eb-lb" style="color:#d8b4fe">DEBET</div><div class="eb-cd">${cur.dt}</div><div class="eb-nm" style="color:#d8b4fe">${da.n}</div></div><div class="ar"><span class="ac${an?" a1":""}">→</span><span class="ac${an?" a2":""}">→</span><span class="ac${an?" a3":""}">→</span></div><div class="eb eb-k${ac}"><div class="eb-lb" style="color:#f9a8d4">KREDIT</div><div class="eb-cd">${cur.kt}</div><div class="eb-nm" style="color:#f9a8d4">${ka.n}</div></div><div class="eb eb-a"><div class="eb-lb" style="color:#67e8f9">SUMMA</div><div class="eb-cd">${fmt(cur.am)}</div><div class="eb-nm" style="color:#67e8f9">so'm</div></div>`;
+  document.getElementById("ch").innerHTML="💡 "+cur.hint;
+  hv=false;document.getElementById("ch").classList.remove("vis");
+  document.getElementById("cta").innerHTML=tH(cur.dt,an?"d":null)+tH(cur.kt,an?"k":null);
+  if(an)setTimeout(()=>{document.querySelectorAll(".am").forEach(e=>e.classList.remove("am"));document.querySelectorAll(".a1,.a2,.a3").forEach(e=>{e.classList.remove("a1","a2","a3")})},1500);
+}
+function rJ(){
+  const b=document.getElementById("jb");
+  if(!ap.length){b.innerHTML='<div class="em">Jurnal bo\'sh — operatsiya tanlang</div>';return}
+  b.innerHTML=ap.map(id=>{const o=OPS.find(x=>x.id===id);return`<div class="jr"><div class="jn">${o.id}</div><div class="jt">${o.text}</div><div class="jd">${o.dt}</div><div class="jk">${o.kt}</div><div class="ja">${fmt(o.am)}</div></div>`}).join("");
+}
+function rG(){
+  const g=document.getElementById("tg"),u=ua();
+  if(!u.length){g.innerHTML='<div class="em">Operatsiya tanlang — T-schyotlar shu yerda ko\'rinadi</div>';return}
+  g.innerHTML=u.map(c=>tH(c,null)).join("");
+}
+function uC(){
+  document.getElementById("st").textContent="✅ Bajarilgan: "+ap.length+" / "+TOTAL;
+  document.getElementById("pf").style.width=(ap.length/TOTAL*100)+"%";
+  document.getElementById("c1").textContent=TOTAL;
+  document.getElementById("c2").textContent=ua().length;
+  document.getElementById("c3").textContent=ap.length;
+}
+function go(id){
+  if(ap.includes(id))return;const o=OPS.find(x=>x.id===id);if(!o)return;
+  cur=o;ap.push(id);rC(true);rO();rJ();rG();uC();
+  setTimeout(()=>{document.getElementById("cp").scrollIntoView({behavior:"smooth",block:"start"})},100);
+}
+function reset(){ap=[];cur=null;hv=false;rC(false);rO();rJ();rG();uC();document.getElementById("sq").value=""}
+function th(){hv=!hv;const e=document.getElementById("ch");hv?e.classList.add("vis"):e.classList.remove("vis")}
+function fo(){rO()}
+function sw(t){
+  document.querySelectorAll(".tb").forEach(b=>b.classList.remove("on"));
+  document.querySelectorAll(".tc2").forEach(c=>c.classList.remove("act"));
+  if(t==="ops"){document.getElementById("t1").classList.add("on");document.getElementById("p-ops").classList.add("act")}
+  else if(t==="ta"){document.getElementById("t2").classList.add("on");document.getElementById("p-ta").classList.add("act");rG()}
+  else{document.getElementById("t3").classList.add("on");document.getElementById("p-jr").classList.add("act");rJ()}
+}
+rO();uC();
+</script>
+</body>
+</html>
